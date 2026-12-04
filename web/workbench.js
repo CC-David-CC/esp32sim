@@ -22,7 +22,7 @@
     return node;
   };
 
-  const manual = (label, topic) => link(label, hosted ? 'help.html#' + topic :
+  const manual = (label, topic) => link(hosted ? label.replace(/ ↗$/, '') : label, hosted ? 'help.html#' + topic :
     'https://github.com/mikroverk/esp32sim/blob/main/docs/' + topic + '.md');
 
   const BOARD = {
@@ -243,9 +243,31 @@
       return;
     }
 
-    const brand = make('a', 'wb-brand');
-    brand.href = 'index.html';
-    brand.title = 'esp32sim: the landing page and every demo';
+    const brand = make(hosted ? 'span' : 'a', 'wb-brand');
+    if (hosted) {
+      document.addEventListener('click', (event) => {
+        const helpLink = event.target.closest('a[href^="help.html#"]');
+        if (!helpLink || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const dialog = make('dialog', 'wb-local-help');
+        dialog.setAttribute('aria-label', 'Firmware Lab Help');
+        const close = make('button', '', 'Close help');
+        close.addEventListener('click', () => dialog.close());
+        const page = make('iframe');
+        page.title = 'Firmware Lab Help';
+        page.src = helpLink.href;
+        dialog.append(close, page);
+        dialog.addEventListener('close', () => {
+          dialog.remove();
+          helpLink.focus();
+        }, { once: true });
+        document.body.append(dialog);
+        dialog.showModal();
+      });
+    } else {
+      brand.href = 'index.html';
+      brand.title = 'esp32sim: the landing page and every demo';
+    }
     const logo = make('img');
     logo.src = 'assets/esp32sim-logo-icon.png';
     logo.alt = '';
