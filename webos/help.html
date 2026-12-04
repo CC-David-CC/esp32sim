@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESP32 Firmware Lab Help</title>
+  <style>
+    :root { color-scheme: light dark; font: 1rem/1.55 system-ui, sans-serif }
+    body { max-width: 64ch; margin: auto; padding: 1rem 1.5rem 3rem }
+    h2 { margin-top: 1.7em }
+    pre { padding: .8rem; overflow: auto; border: 1px solid GrayText }
+  </style>
+</head>
+<body>
+<main>
+  <h1>ESP32 Firmware Lab Help</h1>
+  <h2 id="quick-start">Run a MicroPython program</h2>
+  <p>The lab starts the T-Display preset. Enter a program in the MicroPython editor and choose <strong>Run Python</strong>. Choose <strong>UART console</strong> to see the output.</p>
+  <pre><code>print(19 + 23)</code></pre>
+  <p>The console prints <samp>42</samp>. Choose <strong>Save as</strong> to save the program and board preset together as an <code>.esp32lab.json</code> project. Open the saved project from Files.</p>
+  <h2 id="architecture">Emulator architecture</h2>
+  <p>The emulator executes firmware instructions on the modeled processor. The machine configuration rail shows the active SoC, CPU, boot mode and attached peripherals. The T-Display starts at the mask ROM, then runs its bootloader and application.</p>
+  <h2 id="boards">T-Display board</h2>
+  <p>The LilyGO TTGO T-Display uses the ESP32-D0WD and an ST7789 display. The preset runs MicroPython. Open <strong>Configure</strong> to inspect the firmware and memory settings. Booting another image replaces the running machine.</p>
+  <h2 id="peripherals">Display, buttons and serial console</h2>
+  <p>The board view shows the display and its two buttons. To read the right button, hold it in the board view while your firmware samples GPIO 35. The released level is 1 and the pressed level is 0. UART0 shows the MicroPython prompt and program output.</p>
+  <h2 id="cli">Command-line settings</h2>
+  <p>The <strong>Use it locally</strong> section displays the equivalent command for the selected preset. Its arguments identify the board, ROM, flash images and offsets. Read the machine configuration and manifest to match these settings in a local emulator checkout.</p>
+  <h2 id="wasm">Running in the browser</h2>
+  <p>The WebAssembly engine runs in a worker in this tab. Live telemetry shows elapsed emulated time and speed. The firmware picker reads locally selected files. The project in Files stores your Python program and preset.</p>
+</main>
+</body>
+</html>

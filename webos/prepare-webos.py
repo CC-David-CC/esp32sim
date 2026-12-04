@@ -40,6 +40,10 @@ def copy(origin, target, expected=None):
 
 def native_page(native):
     markup = (WEB / "run.html").read_text(encoding="utf-8")
+    if markup.count('<html lang="en">') != 1:
+        raise ValueError("The emulator page root changed.")
+    markup = markup.replace('<html lang="en">', '<html lang="en" data-webos>')
+    copy(INTEGRATION / "help.html", native / "help.html")
     scripts = []
 
     def external(match):

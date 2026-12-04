@@ -70,6 +70,8 @@
   // ---- firmware panel
   const panel = document.createElement('section');
   panel.id = 'fwpanel';
+  const quickStart = document.documentElement.hasAttribute('data-webos') ? 'help.html#quick-start' :
+    'https://github.com/mikroverk/esp32sim/blob/main/docs/quick-start.md';
   panel.innerHTML = `<style>#fwpanel{margin:12px 18px 0;padding:12px 16px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;font-size:13px}
     #fwpanel .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0}#fwpanel label{display:inline-flex;gap:6px;align-items:center}
     #fwpanel input[type=file]{max-width:180px}#fwpanel .go{padding:6px 14px;font-weight:600}#fwpanel .note{color:#6b7280}</style>
@@ -92,7 +94,7 @@
       <label>script <input type="file" id="fw_script"></label>
       <button class="go" id="fw_go">▶ Boot</button><span class="note" id="fw_status"></span>
     </div>
-    <div class="row note">Your build's three images are in its build directory: <code>bootloader/bootloader.bin</code>, <code>partition_table/partition-table.bin</code> and the app. Booting again replaces the running machine; the files stay chosen. <a href="https://github.com/mikroverk/esp32sim/blob/main/docs/quick-start.md" target="_blank">Quick start ↗</a></div>`;
+    <div class="row note">Your build's three images are in its build directory: <code>bootloader/bootloader.bin</code>, <code>partition_table/partition-table.bin</code> and the app. Booting again replaces the running machine; the files stay chosen. <a href="${quickStart}" target="_blank" rel="noopener">Quick start ↗</a></div>`;
   document.body.insertBefore(panel, document.querySelector('main'));
   const $ = (id) => document.getElementById(id);
   // The memory the demos use for each board (the CLI's defaults: S3 8 / 2, P4 16 / 0, S31 2 / 0, the others 4 / 0);

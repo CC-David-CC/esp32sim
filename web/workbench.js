@@ -7,6 +7,8 @@
   // wasm mode, as emu.js decides it: asked for, or a static host that cannot be the native emulator
   const wasmMode = query.has('wasm') || /\.github\.io$/.test(location.hostname);
 
+  const hosted = document.documentElement.hasAttribute('data-webos');
+
   const make = (tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -16,9 +18,12 @@
   const link = (label, href) => {
     const node = make('a', '', label);
     node.href = href;
-    if (/^https:/.test(href)) { node.target = '_blank'; node.rel = 'noreferrer'; }
+    if (/^https:/.test(href) || hosted) { node.target = '_blank'; node.rel = 'noreferrer'; }
     return node;
   };
+
+  const manual = (label, topic) => link(label, hosted ? 'help.html#' + topic :
+    'https://github.com/mikroverk/esp32sim/blob/main/docs/' + topic + '.md');
 
   const BOARD = {
     'waveshare-lcd4b': { soc: 'ESP32-S3 rev 0', cpu: '2× Xtensa LX7 @ 240 MHz', board: 'Waveshare Touch-LCD-4B', peripherals: 'ST7701S 480×480 RGB · GT911 touch · I²S audio' },
@@ -170,20 +175,22 @@
     const machineLinks = make('div', 'wb-links');
     if (fw) machineLinks.append(link('manifest ↗', `wasm/fw/${fw}.json`));
     machineLinks.append(
-      link('architecture ↗', 'https://github.com/mikroverk/esp32sim/blob/main/docs/architecture.md'),
-      link('board ↗', 'https://github.com/mikroverk/esp32sim/blob/main/docs/boards.md'),
-      link('peripherals ↗', 'https://github.com/mikroverk/esp32sim/blob/main/docs/peripherals.md'),
+      manual('architecture ↗', 'architecture'),
+      manual('board ↗', 'boards'),
+      manual('peripherals ↗', 'peripherals'),
     );
     machine.append(machineLinks);
 
     const about = addRailSection(rail, 'About esp32sim');
     about.append(make('p', 'wb-copy', 'An instruction-level Rust emulator for the ESP32, S3, C3 and C6 across Xtensa and RISC-V. It boots unmodified binaries in the browser or as a deterministic local CLI tool.'));
     const aboutLinks = make('div', 'wb-links');
-    aboutLinks.append(
+    if (!hosted) aboutLinks.append(
       link('source ↗', 'https://github.com/mikroverk/esp32sim'),
       link('README ↗', 'https://github.com/mikroverk/esp32sim#readme'),
-      link('CLI ↗', 'https://github.com/mikroverk/esp32sim/blob/main/docs/cli.md'),
-      link('WASM ↗', 'https://github.com/mikroverk/esp32sim/blob/main/docs/wasm.md'),
+    );
+    aboutLinks.append(
+      manual('CLI ↗', 'cli'),
+      manual('WASM ↗', 'wasm'),
     );
     about.append(aboutLinks);
     if (manifest?._source) {
@@ -218,7 +225,8 @@
     };
     renderMachine();
     const localLinks = make('div', 'wb-links');
-    localLinks.append(link('for agents ↗', 'index.html#agents'), link('CLI reference ↗', 'https://github.com/mikroverk/esp32sim/blob/main/docs/cli.md'));
+    if (!hosted) localLinks.append(link('for agents ↗', 'index.html#agents'));
+    localLinks.append(manual('CLI reference ↗', 'cli'));
     local.append(localLinks);
   }
 
